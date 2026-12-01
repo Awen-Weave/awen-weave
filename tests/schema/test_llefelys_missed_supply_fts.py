@@ -48,7 +48,8 @@ def test_shape_and_rules_unchanged(name):
     assert "fewer than 5" in d and "no supplier is ever named" in d and "CPV" in d
 
 
-def test_still_297_and_released_as_0_2_57():
-    assert len(PREDICATE_REGISTRY) == 297
+def test_the_tally_and_released_from_0_2_57():
+    """The exact version was version-bound and retired at 0.2.58 (whose own test pins it); the tally is 300 from 0.2.58."""
+    assert len(PREDICATE_REGISTRY) == 300
     meta = tomllib.loads((Path(__file__).resolve().parents[2] / "pyproject.toml").read_text())
-    assert meta["project"]["version"] == "0.2.57"
+    assert tuple(int(x) for x in meta["project"]["version"].split(".")) >= (0, 2, 57)

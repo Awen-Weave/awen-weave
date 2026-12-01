@@ -1,9 +1,9 @@
 {
  "repo": "Awen-Weave/awen-constitution",
- "tag": "v0.1.12",
- "commit": "d28dc1f79073176af9a96d9a648375ea7d1958f2",
+ "tag": "v0.1.13",
+ "commit": "38b7f36d2a1896730e716e97cbf1c5cf2754ab6b",
  "vendored": "schema/ + VERSION",
  "pin_kind": "machine-layer (moves only when SCH-*/VOC-*/POL-* change)",
- "vendored_from": "git archive v0.1.12 schema VERSION (awen-constitution tag v0.1.12, tag object 0f3a7b37, commit d28dc1f7, tagged by Huw as Llys after his signature 27/10/2026 [sig:b02e0b48], tag recorded [sig:00499af4]; read back with ls-remote on card c1950). Every vendored file is byte-identical to the tag (checked file by file by sha256).",
+ "vendored_from": "git archive 38b7f36d schema VERSION: the HEAD OF THE BRANCH c3214-constitution-0.1.13 (awen-constitution#8), NOT A TAG. v0.1.13 is not tagged (card c3214): the tag waits for the store sample of the two current EPC dates under Huw's ruling of 01/12/2026 [sig:3dd0d988]. Every vendored file is byte-identical to that commit (checked file by file by sha256). BEFORE THIS IS MERGED OR RELEASED, re-vendor from the tag by `regenerate` below, set `commit` to `git rev-list -n1 v0.1.13`, and confirm the files are unchanged; if #8 changes before its merge, re-vendor from its merge commit's tag the same way.",
  "regenerate": "No script in this repo (there is no scripts/vendor_constitution.sh). From an awen-constitution clone: `git archive <tag> schema VERSION | tar -x -C src/craidd/constitution_vendor`, keeping the two package markers `__init__.py` and `schema/__init__.py`, which are not from the tag; set `tag`, and `commit` to `git rev-list -n1 <tag>` (the commit, not the annotated tag object); then advance craidd.CONSTITUTION_VERSION / CONSTITUTION_TAG in the same commit. The constitution-drift CI job checks out the tag and diffs the model against it."
 }

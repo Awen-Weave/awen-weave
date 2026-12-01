@@ -2987,6 +2987,37 @@ _CARE_ESTABLISHMENT: tuple[PredicateDef, ...] = (
     ),
 )
 
+# Card c3121 (G3 of the group 3 plan). RULED by Huw as Llys 01/12/2026 [sig:002cb888] (card c3214); released in 0.2.58.
+# LLUDD-PRACTICES AND LLUDD-SITES RE-KEYED ONTO THE ORGANISATION (Huw, 2026-11-29T06:48:50Z). name_en, address and
+# operational_status apply to `building` at PROPERTY grain, and a predicate about places may not also accept a
+# `not_spatial` subject (validation._grain_declaration_errors), so they cannot widen to `nhs_org`. As in 0.2.54 (card
+# c1834), NEW predicates carry the same readings on `nhs_org`; the place predicates are unchanged. The ODS code needs no
+# predicate on `nhs_org`: it IS the subject (nhs_org:<ODS code>).
+_LLUDD_ORG_KEYING: tuple[PredicateDef, ...] = (
+    PredicateDef("org_name_en", "text", "multi", ("nhs_org",),
+                 "English name of an ODS-coded organisation or site, verbatim as its publisher gives it (epraccur, "
+                 "wlhbsite), as name_en reads it for a building. Multi-cardinality; every claim must carry a name_type "
+                 "qualifier.",
+                 required_qualifiers=("name_type",),
+                 description_cy=CY_PENDING,
+        finest_grain=Grain.NOT_SPATIAL,
+    ),
+    PredicateDef("premises_address", "bilingual", "single", ("nhs_org",),
+                 "The postal address of the organisation's premises, verbatim as its publisher gives it, as address "
+                 "reads it for a building. A stated fact about where its premises are: not a UPRN binding, and the "
+                 "organisation is not a place (Q2).",
+                 description_cy=CY_PENDING,
+        finest_grain=Grain.NOT_SPATIAL,
+    ),
+    PredicateDef("org_operational_status", "text", "single", ("nhs_org",),
+                 "Whether an ODS-coded organisation or site is currently operational, verbatim from the source's own "
+                 "status vocabulary, as operational_status reads it for a building. A record status, not a statement "
+                 "about whether the premises are open today.",
+                 description_cy=CY_PENDING,
+        finest_grain=Grain.NOT_SPATIAL,
+    ),
+)
+
 SEED_PREDICATES: tuple[PredicateDef, ...] = (
     _BUILDING + _TENANCY + _EVENT + _RESEARCH_QUESTION + _SOURCE + _TOWN
     + _ENERGY_DEMAND + _HYDROLOGY + _EPC + _PLANNING + _BGS_SEARCHES + _HERITAGE_SEARCHES
@@ -2997,7 +3028,7 @@ SEED_PREDICATES: tuple[PredicateDef, ...] = (
     + _PHASE11_ROUND2 + _PPFI_AND_CLUSTER + _CENSUS_PHASE11 + _LLEFELYS_COMMUNITY
     + _LLEFELYS_CENSUS + _LLEFELYS_JOBS_FIRMS + _AHAH + _EXIT6 + _EMERGENCY_CARE + _LLEFELYS_WAGES_WORK + _LLEFELYS_SUPPLY
     + _LLEFELYS_PHASE13 + _LLUDD_PHASE12 + _LLEFELYS_L2_FLOWS + _LLUDD_GP_LIST_AND_CANCER_ROLES
-    + _CARE_ESTABLISHMENT
+    + _CARE_ESTABLISHMENT + _LLUDD_ORG_KEYING
 )
 
 # Name -> PredicateDef, for fast lookup by the validation contract.
@@ -3074,6 +3105,7 @@ PREDICATE_REGISTRY: dict[str, PredicateDef] = {
 # + community_wider_area, residents_by_place_of_work_count (_LLEFELYS_L2_FLOWS, a NEW group, RATIFIED [sig:a884ac2d] and [sig:3c709fd0], card c1626) = 284.
 # + gp_list_disease_register_count, gp_list_disease_prevalence_crude_pct, gp_list_registered_patients_count, deaths_by_place_of_death_count, cancer_treatment_role (_LLUDD_GP_LIST_AND_CANCER_ROLES, a NEW group, RATIFIED [sig:699b0367], cards c1834/c1842) = 289.
 # + registered_name, care_establishment_type, care_services_provided, care_sector, last_inspection_date, registration_status, register_reference, also_listed_on_ods (_CARE_ESTABLISHMENT, a NEW group with constitution 0.1.11, signed [sig:0ad68cf6], card c1878); the seven premises_* take care_establishment = 297.
+# + org_name_en, premises_address, org_operational_status (_LLUDD_ORG_KEYING, a NEW group, card c3121, RULED [sig:002cb888]) = 300.
 #
 # THOSE LAST FOUR ARE WHY THE TALLY WAS STALE, and the shape is worth naming rather than just
 # correcting: every addition BEFORE them arrived as a NEW group, and adding a group is visible in

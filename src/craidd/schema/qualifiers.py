@@ -91,6 +91,20 @@ QUALIFIER_KEYS: frozenset[str] = frozenset(
         # Constitution 0.1.8 — the vertical reference of a height/level reading. CLOSED
         # (VERTICAL_DATUMS); required on tide_level + water_level (predicates.py).
         "vertical_datum",
+        # Constitution 0.1.13 — the nine keys the two energy-certificate layers write (Huw as Llys,
+        # 01/12/2026 [sig:3dd0d988], card c3214). The FIRST integer and boolean qualifiers. This
+        # module checks only that each key is known: no type or format check is added for them here,
+        # as drafted ("integer and boolean values pass once the keys are listed"). SCH-CLAIM-001 holds
+        # their types and limits. The two current dates have NO format yet: it follows the store sample.
+        "certificate_number",          # open-form string: the register's certificate id (epc-domestic).
+        "epc_certificates_for_uprn",   # integer >= 1: certificates for the UPRN (epc-domestic).
+        "inspection_date",             # string, day grain, format to follow the store sample (epc-domestic).
+        "lodgement_date",              # string, day grain, format to follow the store sample (epc-domestic).
+        "sequence",                    # integer >= 1: place in the UPRN's history (epc-domestic-history).
+        "certificates_for_uprn",       # integer >= 1: the same count, the history's name (epc-domestic-history).
+        "latest",                      # boolean: the history certificate served as current (epc-domestic-history).
+        "inspection_year",             # four digits (epc-domestic-history).
+        "lodgement_year",              # four digits (epc-domestic-history).
     }
 )
 

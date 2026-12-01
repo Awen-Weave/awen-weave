@@ -70,7 +70,9 @@ def test_vertical_datum_is_a_closed_domain_of_the_four_ruled_values():
 
 
 def test_key_and_closed_domain_counts_are_24_and_10():
-    assert len(QUALIFIER_KEYS) == 24
+    """24 was a total, retired at constitution 0.1.13 / awen-weave 0.2.58, which adds nine open-form keys (33; that
+    release's own test pins it). The ten closed domains stand."""
+    assert len(QUALIFIER_KEYS) >= 24
     assert len(CLOSED_QUALIFIER_DOMAINS) == 10
 
 

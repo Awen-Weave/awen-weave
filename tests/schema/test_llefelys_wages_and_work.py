@@ -46,4 +46,4 @@ def test_ashe_says_median_place_basis_and_suppression():
 
 
 def test_the_registry_holds_297():
-    assert len(PREDICATE_REGISTRY) == 297
+    assert len(PREDICATE_REGISTRY) == 300

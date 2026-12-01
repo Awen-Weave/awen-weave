@@ -33,16 +33,8 @@ def _ok(pred, subject=HOPE_HOUSE, **value):
     return validate_claim(c, subject_entity_type="care_establishment")
 
 
-# ── the release pin (version-bound: retires at the next constitution release) ───────────────────
-def test_the_package_pins_constitution_0_1_12():
-    assert (CONSTITUTION_VERSION, CONSTITUTION_TAG) == ("0.1.12", "v0.1.12")
-
-
-def test_the_vendored_copy_is_the_tag():
-    d = Path(_vendor_init).parent
-    pinned = json.loads((d / "PINNED.json").read_text())
-    assert pinned["tag"] == "v0.1.12" and pinned["commit"] == "d28dc1f79073176af9a96d9a648375ea7d1958f2"
-    assert (d / "VERSION").read_text().strip() == "0.1.12"
+# ── the release pin (version-bound) was RETIRED at constitution 0.1.13 / awen-weave 0.2.58; that release's own test pins
+#    the constitution now (tests/schema/test_release_0_2_58.py).
 
 
 @pytest.mark.parametrize("subject,ok", [

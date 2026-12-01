@@ -43,4 +43,4 @@ def test_the_value_says_stated_only_and_how_many_carry_one():
 
 
 def test_the_registry_holds_297():
-    assert len(PREDICATE_REGISTRY) == 297
+    assert len(PREDICATE_REGISTRY) == 300

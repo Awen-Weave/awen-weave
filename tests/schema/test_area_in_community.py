@@ -39,4 +39,4 @@ def test_anything_else_is_refused(value):
 
 
 def test_the_registry_holds_297():
-    assert len(PREDICATE_REGISTRY) == 297
+    assert len(PREDICATE_REGISTRY) == 300

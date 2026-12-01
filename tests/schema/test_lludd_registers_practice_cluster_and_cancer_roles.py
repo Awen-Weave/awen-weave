@@ -134,4 +134,4 @@ def test_deaths_by_place_is_an_area_count_with_its_carve_out_required():
 
 
 def test_the_registry_holds_297():
-    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 297
+    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 300

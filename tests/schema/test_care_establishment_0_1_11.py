@@ -144,4 +144,4 @@ def test_the_definition_words_travel_into_the_type_description():
 
 
 def test_the_registry_holds_297():
-    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 297
+    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 300
