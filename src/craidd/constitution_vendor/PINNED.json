@@ -1,9 +1,9 @@
 {
  "repo": "Awen-Weave/awen-constitution",
- "tag": "v0.1.12",
- "commit": "d28dc1f79073176af9a96d9a648375ea7d1958f2",
+ "tag": "v0.1.13",
+ "commit": "e6cfc45606945400def527064322f879da1587ee",
  "vendored": "schema/ + VERSION",
  "pin_kind": "machine-layer (moves only when SCH-*/VOC-*/POL-* change)",
- "vendored_from": "git archive v0.1.12 schema VERSION (awen-constitution tag v0.1.12, tag object 0f3a7b37, commit d28dc1f7, tagged by Huw as Llys after his signature 27/10/2026 [sig:b02e0b48], tag recorded [sig:00499af4]; read back with ls-remote on card c1950). Every vendored file is byte-identical to the tag (checked file by file by sha256).",
+ "vendored_from": "git archive v0.1.13 schema VERSION (awen-constitution tag v0.1.13, tag object 72645bb4, commit e6cfc456, the squash merge of awen-constitution#9; signed and tagged by Huw as Llys 03/12/2026 [sig:3dd0d988] [sig:4252717c]; tag read back on GitHub on card c3286). Every vendored file is byte-identical to the tag (checked file by file by sha256). Against the provisional copy of #8's head (38b7f36d) only claim.schema.json moved: the YYYY-MM-DD pattern on inspection_date and lodgement_date and three descriptions.",
  "regenerate": "No script in this repo (there is no scripts/vendor_constitution.sh). From an awen-constitution clone: `git archive <tag> schema VERSION | tar -x -C src/craidd/constitution_vendor`, keeping the two package markers `__init__.py` and `schema/__init__.py`, which are not from the tag; set `tag`, and `commit` to `git rev-list -n1 <tag>` (the commit, not the annotated tag object); then advance craidd.CONSTITUTION_VERSION / CONSTITUTION_TAG in the same commit. The constitution-drift CI job checks out the tag and diffs the model against it."
 }

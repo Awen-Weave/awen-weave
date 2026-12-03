@@ -151,7 +151,7 @@
  "$defs": {
   "qualifiers": {
    "type": "object",
-   "description": "The 24 v0.1 qualifier keys (awen-weave qualifiers.py QUALIFIER_KEYS). Unknown keys are rejected (closed key set). Closed-domain values must be in their set; open-domain values (dialect, floor_scope) are not rejected. Three cross-qualifier rules are enforced below. The 5 projection keys (scenario/horizon/baseline/confidence_interval/uncertainty_basis) were added 0.1.6 (NWC-FEEDBACK-001) so a climate projection can render scenario, horizon, baseline and a statistical (not editorial) uncertainty. 0.1.7 adds `resolved_toid` (open-form OGL OS TOID) + `spatial_status` (CLOSED within/boundary-adjacent/outside) for spatial-membership provenance (confidence/provenance model — confirm-property + rung-1 footprint-snap). 0.1.8 adds `vertical_datum` (CLOSED ordnance-datum-newlyn/chart-datum/local-stage-datum/unstated; required on tide_level + water_level by awen-weave validation), `verification_method` += `sensor-measured`, and `geometry_basis` += `field-placed-witnessed`.",
+   "description": "The 33 v0.1 qualifier keys (awen-weave qualifiers.py QUALIFIER_KEYS). Unknown keys are rejected (closed key set). Closed-domain values must be in their set; open-domain values (dialect, floor_scope) are not rejected. Three cross-qualifier rules are enforced below. The 5 projection keys (scenario/horizon/baseline/confidence_interval/uncertainty_basis) were added 0.1.6 (NWC-FEEDBACK-001) so a climate projection can render scenario, horizon, baseline and a statistical (not editorial) uncertainty. 0.1.7 adds `resolved_toid` (open-form OGL OS TOID) + `spatial_status` (CLOSED within/boundary-adjacent/outside) for spatial-membership provenance (confidence/provenance model — confirm-property + rung-1 footprint-snap). 0.1.8 adds `vertical_datum` (CLOSED ordnance-datum-newlyn/chart-datum/local-stage-datum/unstated; required on tide_level + water_level by awen-weave validation), `verification_method` += `sensor-measured`, and `geometry_basis` += `field-placed-witnessed`. 0.1.13 adds the nine keys the two energy-certificate layers write (certificate_number, epc_certificates_for_uprn, inspection_date, lodgement_date; sequence, certificates_for_uprn, latest, inspection_year, lodgement_year): the first integer and boolean qualifiers. The two current dates are held to YYYY-MM-DD, the format a sample of the served store showed before the release; the two history years to four digits. No key for tenure or transaction type is added, so a qualifier carrying either stays refused (11/10/2026 limb (1)).",
    "additionalProperties": false,
    "properties": {
     "dialect": {
@@ -326,6 +326,52 @@
       "unstated"
      ],
      "description": "CLOSED domain (0.1.8). The vertical reference a height/level value is measured from. Declared from the publisher's own unit or statement, never inferred. `ordnance-datum-newlyn` = height above Ordnance Datum Newlyn (EPSG:5701; EA/NRW mAOD). `chart-datum` = height above the local Chart Datum of the nearest port (per port; EA mACD). `local-stage-datum` = height above the gauge's own zero (EA mASD). `unstated` = the publisher gives a level with no datum (EA bare `m`, 'metres with an unspecified datum', or `---`); recorded so, never guessed, and only where the publisher's unit says so. REQUIRED on the `tide_level` and `water_level` predicates — enforced by awen-weave's validation (validate_claim / craidd.validation_gate), not by this schema, which carries no per-predicate requirement (the travel_mode precedent). Amendment: amendments/2026-09-26-SCH-CLAIM-001-vertical-datum-sensor-measured.md."
+    },
+    "certificate_number": {
+     "type": "string",
+     "minLength": 1,
+     "description": "OPEN-form (0.1.13; Llys ruling of 01/12/2026 [sig:3dd0d988] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). The energy certificate's id on the national register, as the register gives it; written by epc-domestic. Kept on the claim and in its source_record_url (Huw, 28/11/2026, A)."
+    },
+    "epc_certificates_for_uprn": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "OPEN-form (0.1.13; Llys ruling of 01/12/2026 [sig:3dd0d988] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). How many energy certificates the register holds for the claim's UPRN; a count only; written by epc-domestic. The same count as certificates_for_uprn under the current layer's name (C)."
+    },
+    "inspection_date": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+     "description": "OPEN-form (0.1.13; Llys ruling of 01/12/2026 [sig:3dd0d988] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). The CURRENT certificate's inspection date at DAY grain; written by epc-domestic. A string held to YYYY-MM-DD (pattern): the format a sample read from the served store before the release showed (01/12/2026: 4,008 certificates in ten windows of claims-epc.db, every inspection_date and lodgement_date YYYY-MM-DD, no time). Admitting it decides only what a claim MAY carry; which keys are served it is not decided here (B)."
+    },
+    "lodgement_date": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+     "description": "OPEN-form (0.1.13; Llys ruling of 01/12/2026 [sig:3dd0d988] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). The CURRENT certificate's lodgement date at DAY grain; written by epc-domestic. As inspection_date: a string held to YYYY-MM-DD (pattern), the format the store sample showed (B)."
+    },
+    "sequence": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "OPEN-form (0.1.13; Llys ruling of 01/12/2026 [sig:3dd0d988] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). The certificate's place in its UPRN's history, 1 = the earliest; written by epc-domestic-history."
+    },
+    "certificates_for_uprn": {
+     "type": "integer",
+     "minimum": 1,
+     "description": "OPEN-form (0.1.13; Llys ruling of 01/12/2026 [sig:3dd0d988] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). How many certificates the history holds for the UPRN; written by epc-domestic-history. The same count as epc_certificates_for_uprn (C)."
+    },
+    "latest": {
+     "type": "boolean",
+     "description": "OPEN-form (0.1.13; Llys ruling of 01/12/2026 [sig:3dd0d988] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). True on the one history certificate that epc-domestic serves as current; written by epc-domestic-history."
+    },
+    "inspection_year": {
+     "type": "string",
+     "pattern": "^[0-9]{4}$",
+     "description": "OPEN-form (0.1.13; Llys ruling of 01/12/2026 [sig:3dd0d988] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). A history certificate's inspection YEAR only, four digits: history dates are served at year grain (Huw, 11/10/2026, limb (1) [sig:51d290af]); the pattern refuses a finer date. Written by epc-domestic-history."
+    },
+    "lodgement_year": {
+     "type": "string",
+     "pattern": "^[0-9]{4}$",
+     "description": "OPEN-form (0.1.13; Llys ruling of 01/12/2026 [sig:3dd0d988] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). A history certificate's lodgement YEAR only, as inspection_year. Written by epc-domestic-history."
     }
    },
    "dependentRequired": {

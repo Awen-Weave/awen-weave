@@ -87,6 +87,53 @@
       "description": "Lifecycle ONLY. Deliberately no 'pending-approval' / 'approved' / 'denied' — this is declaration, not permissioning (SOV-002)."
     },
     "declared_at": { "type": "string", "format": "date-time" },
-    "retired_at": { "type": "string", "format": "date-time" }
+    "retired_at": { "type": "string", "format": "date-time" },
+    "field_selection": {
+      "type": "object",
+      "description": "OPTIONAL (0.1.13; Llys ruling of 01/12/2026 [sig:4252717c] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). The fields this use case reads from each served layer, keyed by layer id. A selection can only NARROW what the store holds for the declaring instance's key; it never adds a field. It never removes what says what a claim is worth: source_id, served_pin, binding, confidence, semantics_caveat and verification_method on every claim, and defects and claims_withheld on every response, are served whatever it says, so they are not listed. A publisher's terms bind every user of a row: a selection naming a field the terms bar is refused. A changed selection is a new declaration superseding the last, never an edit.",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "predicates"
+        ],
+        "properties": {
+          "predicates": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "The layer's predicates wanted, by name."
+          },
+          "qualifier_keys": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "The qualifier keys wanted beyond those always served, each a key SCH-CLAIM-001 knows. Absent or empty: none beyond those always served."
+          },
+          "link": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether the claim's source_record_url is wanted."
+          }
+        }
+      }
+    },
+    "actor_kind": {
+      "type": "string",
+      "enum": [
+        "community",
+        "estate",
+        "commercial"
+      ],
+      "description": "OPTIONAL (0.1.13; Llys ruling of 01/12/2026 [sig:4252717c] on DRAFT-constitution-increment-epc-keys-and-nhs-org-issue-2-2026-11.md). What kind of actor the declaring instance is. It must equal the instance's kind in PORTFOLIO.yaml; the generator of the served selection file refuses a declaration whose copy differs. It grants nothing: a commercial declaration still waits for the curator's countersignature, held beside the declaration, not in it."
+    }
   }
 }

@@ -35,4 +35,4 @@ def test_the_flow_count_says_what_it_counts_and_where():
 
 
 def test_the_registry_holds_297():
-    assert len(PREDICATE_REGISTRY) == 297
+    assert len(PREDICATE_REGISTRY) == 300

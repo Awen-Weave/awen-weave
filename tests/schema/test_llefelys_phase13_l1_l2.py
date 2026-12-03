@@ -53,4 +53,4 @@ def test_the_quotient_says_how_it_is_made():
 
 
 def test_the_registry_holds_297():
-    assert len(PREDICATE_REGISTRY) == 297
+    assert len(PREDICATE_REGISTRY) == 300

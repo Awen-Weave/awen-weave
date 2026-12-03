@@ -97,4 +97,4 @@ def test_the_description_says_type_1_and_2_are_published_together_in_england():
 
 
 def test_the_registry_holds_297():
-    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 297
+    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 300
