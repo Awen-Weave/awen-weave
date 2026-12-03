@@ -67,10 +67,9 @@ def test_the_package_pins_constitution_0_1_13_and_is_0_2_58():
 
 def test_the_vendored_copy_names_what_it_was_taken_from():
     pinned = json.loads((VENDOR / "PINNED.json").read_text())
-    assert pinned["tag"] == "v0.1.13" and len(pinned["commit"]) == 40
+    assert pinned["tag"] == "v0.1.13" and pinned["commit"] == "e6cfc45606945400def527064322f879da1587ee"
     assert (VENDOR / "VERSION").read_text().strip() == "0.1.13"
-    if pinned["commit"] == "38b7f36d2a1896730e716e97cbf1c5cf2754ab6b":
-        assert "NOT A TAG" in pinned["vendored_from"], "a branch-head vendor must say it is not the tag"
+    assert "NOT A TAG" not in pinned["vendored_from"] and "git archive v0.1.13" in pinned["vendored_from"]
 
 
 # ── (a) the nine keys ────────────────────────────────────────────────────────────────────────────
@@ -98,10 +97,23 @@ def test_all_nine_together_as_the_layers_write_them():
 
 
 def test_the_grammar_adds_no_type_check_for_the_nine():
-    """As drafted: the grammar checks that the key is known; SCH-CLAIM-001 holds the types. A date with a time is
-    not refused anywhere yet: its format follows the store sample."""
+    """As drafted: the grammar checks that the key is known; SCH-CLAIM-001 holds the types. The grammar's key check
+    does not refuse a date with a time; SCH-CLAIM-001's YYYY-MM-DD pattern (v0.1.13, the store sample of 01/12/2026)
+    does, through SchemaValidator: see test_schema_validator_refuses_a_timed_current_date."""
     for key, value in (("latest", 1), ("sequence", "2"), ("inspection_date", "2019-05-03 10:11:12")):
         assert validate_qualifiers({key: value}) == [], key
+
+
+def test_schema_validator_refuses_a_timed_current_date():
+    """SCH-CLAIM-001 at v0.1.13 holds inspection_date and lodgement_date to YYYY-MM-DD. Two claims differing only in
+    that qualifier: the timed one carries one more violation, and it names the key."""
+    from craidd.validation_gate import SchemaValidator
+    gate = SchemaValidator(subject_entity_type="building")
+    for key in ("inspection_date", "lodgement_date"):
+        day = gate.validate("claim", {**EPC, "qualifiers": {"binding": "asserted", key: "2019-05-03"}}).violations
+        timed = gate.validate("claim", {**EPC, "qualifiers": {"binding": "asserted", key: "2019-05-03 10:11:12"}}).violations
+        extra = sorted(set(timed) - set(day))
+        assert len(extra) == 1 and key in extra[0], (key, extra)
 
 
 @pytest.mark.parametrize("key", ["tenure", "tenure_type", "transaction_type"])
