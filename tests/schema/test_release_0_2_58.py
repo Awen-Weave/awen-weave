@@ -22,7 +22,6 @@ the head of awen-constitution#8, NOT a tag; PINNED.json says so, and it is re-ve
 from __future__ import annotations
 
 import json
-import tomllib
 from pathlib import Path
 
 import pytest
@@ -59,10 +58,9 @@ ORG = dict(source_id="src:lludd-test", recorded_by="lludd", confidence="high")
 
 
 # ── the release pin (version-bound: retires at the next constitution release) ───────────────────
-def test_the_package_pins_constitution_0_1_13_and_is_0_2_58():
+def test_the_package_pins_constitution_0_1_13():
+    """The exact version 0.2.58 was version-bound and retired at 0.2.59 (card c3853), whose own test pins it."""
     assert (CONSTITUTION_VERSION, CONSTITUTION_TAG) == ("0.1.13", "v0.1.13")
-    meta = tomllib.loads((Path(__file__).resolve().parents[2] / "pyproject.toml").read_text())
-    assert meta["project"]["version"] == "0.2.58"
 
 
 def test_the_vendored_copy_names_what_it_was_taken_from():
@@ -156,5 +154,5 @@ def test_the_four_place_predicates_are_unchanged():
 
 
 def test_the_tally_is_300_and_the_seed_is_well_formed():
-    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 300
+    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 301
     assert validate_seed_predicates() == []

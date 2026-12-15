@@ -499,6 +499,19 @@ _SOURCE: tuple[PredicateDef, ...] = (
                  constraint_json=json.dumps({"enum": list(SOURCE_KINDS)}),
         finest_grain=Grain.NOT_SPATIAL,
     ),
+    # RULED by Huw as Llys 15/12/2026 [sig:1011ea48] (card c3853); released in 0.2.59. Named by the Sail seat
+    # ('c3138', [sig:33d41421]); awen-source-catalogue#235 (card c3133, [sig:5aea60f0]) emits it from
+    # source_kinds.yaml's `attribution`, filled from the source's own release. The served key in awen-registry's
+    # answer stays `credit_line`. `citation` is unchanged, so no served claim changes meaning. Welsh is PENDING,
+    # never self-attested. Added INSIDE this group: the tally below names it, so it does not go stale.
+    PredicateDef("attribution", "text", "single", ("source",),
+                 "The source's credit line: the attribution words its licence or publisher requires, as the "
+                 "register records them, with any year or date filled from that source's own release, never "
+                 "from the layer's stamp. Says where the words and licence come from; it is not permission to "
+                 "use the data.",
+                 description_cy=CY_PENDING,
+        finest_grain=Grain.NOT_SPATIAL,
+    ),
 )
 
 # ---------------------------------------------------------------------------
@@ -3106,6 +3119,7 @@ PREDICATE_REGISTRY: dict[str, PredicateDef] = {
 # + gp_list_disease_register_count, gp_list_disease_prevalence_crude_pct, gp_list_registered_patients_count, deaths_by_place_of_death_count, cancer_treatment_role (_LLUDD_GP_LIST_AND_CANCER_ROLES, a NEW group, RATIFIED [sig:699b0367], cards c1834/c1842) = 289.
 # + registered_name, care_establishment_type, care_services_provided, care_sector, last_inspection_date, registration_status, register_reference, also_listed_on_ods (_CARE_ESTABLISHMENT, a NEW group with constitution 0.1.11, signed [sig:0ad68cf6], card c1878); the seven premises_* take care_establishment = 297.
 # + org_name_en, premises_address, org_operational_status (_LLUDD_ORG_KEYING, a NEW group, card c3121, RULED [sig:002cb888]) = 300.
+# + attribution (INSIDE _SOURCE, card c3853, RULED [sig:1011ea48]; named here so the tally stays a count of the code) = 301.
 #
 # THOSE LAST FOUR ARE WHY THE TALLY WAS STALE, and the shape is worth naming rather than just
 # correcting: every addition BEFORE them arrived as a NEW group, and adding a group is visible in

@@ -50,6 +50,6 @@ def test_shape_and_rules_unchanged(name):
 
 def test_the_tally_and_released_from_0_2_57():
     """The exact version was version-bound and retired at 0.2.58 (whose own test pins it); the tally is 300 from 0.2.58."""
-    assert len(PREDICATE_REGISTRY) == 300
+    assert len(PREDICATE_REGISTRY) == 301
     meta = tomllib.loads((Path(__file__).resolve().parents[2] / "pyproject.toml").read_text())
     assert tuple(int(x) for x in meta["project"]["version"].split(".")) >= (0, 2, 57)

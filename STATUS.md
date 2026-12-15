@@ -1,8 +1,16 @@
 # Awen Weave — STATUS
 
-**Last updated:** 2026-12-03 (**awen-weave 0.2.58, DRAFT: constitution v0.1.13's nine EPC qualifier keys, the two current dates held to YYYY-MM-DD, and the Lludd pair's three `nhs_org` predicates**, on Huw's three rulings as Llys of 01/12/2026 [sig:3dd0d988] [sig:4252717c] [sig:002cb888], cards c3214 and c3286; 300 predicates; the constitution re-vendored from the tag v0.1.13, signed and tagged by Huw on 03/12; NOT merged, tagged or published).
+**Last updated:** 2026-12-15 (**awen-weave 0.2.59, DRAFT: `attribution`, a predicate on `source` carrying a source's credit line**, on Huw's ruling as Llys of 15/12/2026 [sig:1011ea48], card c3853; 301 predicates; still constitution v0.1.13, no constitution change; NOT merged, tagged or published. Prior headline: 2026-12-03 (**awen-weave 0.2.58, DRAFT: constitution v0.1.13's nine EPC qualifier keys, the two current dates held to YYYY-MM-DD, and the Lludd pair's three `nhs_org` predicates**, on Huw's three rulings as Llys of 01/12/2026 [sig:3dd0d988] [sig:4252717c] [sig:002cb888], cards c3214 and c3286; 300 predicates; the constitution re-vendored from the tag v0.1.13, signed and tagged by Huw on 03/12; NOT merged, tagged or published)).
 
 
+
+## awen-weave 0.2.59 — `attribution` on `source`, a source's credit line (2026-12-15, card c3853; DRAFT)
+
+- **RULING:** Huw as Llys, 15/12/2026 (the coordinator's record 2026-12-15T07:32:16Z [sig:1011ea48]): the grammar gains `attribution` as a predicate on `source`, carrying a source's credit line, as the Sail seat named it in 'c3138 CREDIT LINES ANSWER' [sig:33d41421] and the Energy Code seat built against it in 'c3133 CREDIT LINES' [sig:5aea60f0]. The served key in awen-registry's answer stays `credit_line`. The ruling lifts no hold, releases nothing and moves no pin.
+- **GRAMMAR:** `attribution` (text, single, `source` only, `Grain.NOT_SPATIAL`, no required qualifier, Welsh pending), added INSIDE `_SOURCE` beside `source_kind`, and named in the tally comment so the tally stays a count of the code; 300 → **301**. `citation` and the other source predicates are unchanged, so no served claim changes meaning.
+- **CONSTITUTION:** no change. SCH-CLAIM-001 (v0.1.13) types `predicate` as a string "drawn from the controlled predicate set (awen-weave predicates.py)", and its `source_id` note lists source metadata only as examples. A new predicate needs no constitution release, as 0.2.54's and 0.2.57's did not.
+- **TESTS:** `tests/schema/test_release_0_2_59.py` (17), committed first and red: the predicate as ruled, validates on `source` and is refused on `building` and `area`, the gate awen-source-catalogue#235 reads (`_grammar_has_attribution`) opens, the other source predicates unchanged, the tally. The count pins move to 301 (three `BASE` pins by 1); `test_source_kind_0_1_9.py`'s `source` list gains `attribution`; 0.2.58's exact version pin retires. Full suite 976 passed, 2 skipped.
+- **RELEASE:** `pyproject.toml` 0.2.58 → 0.2.59. **Not to be merged, tagged or published until carded.** The building seat does not tag.
 
 ## awen-weave 0.2.58 — constitution v0.1.13 (nine EPC qualifier keys), and three predicates on `nhs_org` for the Lludd pair (2026-12-01, card c3214; DRAFT)
 
