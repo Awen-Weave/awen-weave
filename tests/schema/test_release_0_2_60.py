@@ -1,6 +1,7 @@
 """awen-weave 0.2.60: `in_flood_zone_wales`, the flood zone a property in Wales lies in (card c4762).
 
-Huw ruled as Llys on 27/12/2026 (the coordinator's record 2026-12-27T17:35:48Z): the grammar has a second word,
+Huw ruled as Llys on 27/12/2026 (the coordinator's record 2026-12-27T17:35:48Z
+[sig:3730ee03]): the grammar has a second word,
 in_flood_zone_wales, for the flood zone a property in Wales lies in, leaving in_flood_zone for England alone. The word
 is that record's field `the_word`, as the Sail seat proposed it in 'c4734 DONE, item 2' (2026-12-27T16:24:33Z
 [sig:c05c6e0e]). It changes what the word accepted on 04/10/2026 [sig:a40a1dcd] foresaw ("Welsh zones to be added").

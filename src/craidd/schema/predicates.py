@@ -1664,10 +1664,25 @@ _OPEN_EVIDENCE: tuple[PredicateDef, ...] = (
     PredicateDef("in_flood_zone", "text", "single", ("building", "site"),
                  "The flood zone (FZ1 / FZ2 / FZ3, England) the property or development site lies "
                  "in, per the stated source. A SITE fact, unlike flood_coverage (an area-share of a "
-                 "whole authority, never a site assessment). Welsh zones to be added if a Welsh source "
-                 "is registered.",
+                 "whole authority, never a site assessment).",
                  required_qualifiers=("source_ran_at",),
                  constraint_json='{"enum": ["FZ1", "FZ2", "FZ3"]}',
+                 description_cy=CY_PENDING,
+        finest_grain=Grain.PROPERTY,
+    ),
+    # RULED by Huw as Llys 27/12/2026 [sig:3730ee03] (card c4762); released in 0.2.60. A second word, so that a Welsh
+    # zone can never be read as an English one: it varies what G2 foresaw on 04/10 [sig:a40a1dcd], whose sentence on
+    # Welsh zones is taken out above. The first sentences are the Sail seat's words [sig:c05c6e0e], as ruled. The
+    # three values are checked when a record is made (validation.py VALUE_CHECKED_PREDICATES); in_flood_zone's are not.
+    PredicateDef("in_flood_zone_wales", "text", "single", ("building", "site"),
+                 "The zone of Natural Resources Wales's Flood Map for Planning, rivers and sea, that the "
+                 "property's recorded point lies in: with an allowance for climate change over the next "
+                 "century, and no flood defences assumed. For planning; not the flood risk of the house. "
+                 "Not comparable with in_flood_zone, which is England's and shows the risk today. One of "
+                 "FZ2, FZ3 or outside_FZ2_FZ3. Where zones overlap, the higher zone. Where it could not be "
+                 "looked up, no record is made, never 'outside_FZ2_FZ3'.",
+                 required_qualifiers=("source_ran_at",),
+                 constraint_json='{"enum": ["FZ2", "FZ3", "outside_FZ2_FZ3"]}',
                  description_cy=CY_PENDING,
         finest_grain=Grain.PROPERTY,
     ),
@@ -2178,6 +2193,19 @@ FALSE_FRIENDS: tuple[FalseFriend, ...] = (
         "flood_coverage",
         "the Flood-Zone AREA-SHARE of a place (what fraction of the area is in a flood zone)",
         "the flood zone a property or development site lies in",
+        "in_flood_zone",
+    ),
+    # The two nations' zones (27/12/2026 [sig:3730ee03], card c4762): each word warns that it is not the other.
+    FalseFriend(
+        "in_flood_zone",
+        "the flood zone a property in ENGLAND lies in, which shows the risk today",
+        "the flood zone a property in Wales lies in, which allows for a century of climate change",
+        "in_flood_zone_wales",
+    ),
+    FalseFriend(
+        "in_flood_zone_wales",
+        "the flood zone a property in WALES lies in, which allows for a century of climate change",
+        "the flood zone a property in England lies in, which shows the risk today",
         "in_flood_zone",
     ),
     # G1 and G2 (05/10/2026 [sig:75935d1b]): the readings the Lludd dialysis predicates keep apart.
@@ -3120,6 +3148,7 @@ PREDICATE_REGISTRY: dict[str, PredicateDef] = {
 # + registered_name, care_establishment_type, care_services_provided, care_sector, last_inspection_date, registration_status, register_reference, also_listed_on_ods (_CARE_ESTABLISHMENT, a NEW group with constitution 0.1.11, signed [sig:0ad68cf6], card c1878); the seven premises_* take care_establishment = 297.
 # + org_name_en, premises_address, org_operational_status (_LLUDD_ORG_KEYING, a NEW group, card c3121, RULED [sig:002cb888]) = 300.
 # + attribution (INSIDE _SOURCE, card c3853, RULED [sig:1011ea48]; named here so the tally stays a count of the code) = 301.
+# + in_flood_zone_wales (INSIDE _OPEN_EVIDENCE beside in_flood_zone, card c4762, RULED [sig:3730ee03]; named here for the same reason) = 302.
 #
 # THOSE LAST FOUR ARE WHY THE TALLY WAS STALE, and the shape is worth naming rather than just
 # correcting: every addition BEFORE them arrived as a NEW group, and adding a group is visible in
