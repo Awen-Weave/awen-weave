@@ -94,7 +94,8 @@ _VALUE_COLUMNS: dict[str, tuple[str, ...]] = {
 VALUE_CHECKED_PREDICATES: frozenset[str] = frozenset({"source_kind", "decision_outcome", "service_provided",
                                                      "nhs_org_role", "care_home_supports",
                                                      "emergency_care_facility_type", "cancer_treatment_role",
-                                                     "registration_status", "care_establishment_type"})
+                                                     "registration_status", "care_establishment_type",
+                                                     "in_flood_zone_wales"})
 _CONSTITUTION_FOR_VALUE_CHECK = "0.1.9 SCH-ENTITY-001 $defs.source_kind"
 _VALUE_CHECK_BASIS: dict[str, str] = {
     "source_kind": f"closed domain, constitution {_CONSTITUTION_FOR_VALUE_CHECK}",
@@ -106,6 +107,7 @@ _VALUE_CHECK_BASIS: dict[str, str] = {
     "cancer_treatment_role": "closed domain, card c1834, RATIFIED [sig:699b0367]; 72d6b3's working list of four role words [sig:f34720ce]",
     "registration_status": "closed domain, card c1878, constitution 0.1.11 [sig:0ad68cf6]: registered, de-registered",
     "care_establishment_type": "closed domain, card c1878 [sig:0ad68cf6]: the register's types ruled so far (C9: each further type needs a ruling)",
+    "in_flood_zone_wales": "closed domain, card c4762, Llys 27/12/2026 [sig:3730ee03]; no record where it could not be looked up",
 }
 
 

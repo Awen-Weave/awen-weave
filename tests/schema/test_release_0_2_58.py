@@ -154,5 +154,5 @@ def test_the_four_place_predicates_are_unchanged():
 
 
 def test_the_tally_is_300_and_the_seed_is_well_formed():
-    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 301
+    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 302
     assert validate_seed_predicates() == []

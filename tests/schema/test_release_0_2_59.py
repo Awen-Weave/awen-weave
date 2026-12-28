@@ -20,9 +20,6 @@ THE VERSION PIN IS VERSION-BOUND and retires at the next release.
 """
 from __future__ import annotations
 
-import tomllib
-from pathlib import Path
-
 import pytest
 
 from craidd import CONSTITUTION_TAG, CONSTITUTION_VERSION
@@ -36,10 +33,9 @@ LINE = "© Environment Agency copyright and/or database right 2025. All rights r
 
 
 # ── the release pin (version-bound: retires at the next release) ─────────────────────────────────
-def test_the_package_is_0_2_59_on_constitution_0_1_13():
+def test_the_package_pins_constitution_0_1_13():
+    """The exact version 0.2.59 was version-bound and retired at 0.2.60 (card c4762), whose own test pins it."""
     assert (CONSTITUTION_VERSION, CONSTITUTION_TAG) == ("0.1.13", "v0.1.13")
-    meta = tomllib.loads((Path(__file__).resolve().parents[2] / "pyproject.toml").read_text())
-    assert meta["project"]["version"] == "0.2.59"
 
 
 # ── the predicate, as ruled ──────────────────────────────────────────────────────────────────────
@@ -82,5 +78,5 @@ def test_citation_keeps_its_meaning():
 
 
 def test_the_tally_is_301_and_the_seed_is_well_formed():
-    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 301
+    assert len(PREDICATE_REGISTRY) == len(SEED_PREDICATES) == 302
     assert validate_seed_predicates() == []
